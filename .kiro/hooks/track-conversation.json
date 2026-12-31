@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "ProdMetrics: Track Conversation Summary",
+      "trigger": "Stop",
+      "description": "Fires when an agent turn completes. Per the conversation-summary steering, (re)write the single conversation completion.json for this conversation so the ProdMetrics extension's file watcher forwards it. Note: Stop fires at the end of EVERY turn, not only at conversation end — so this keeps the SAME completion.json current rather than creating a new file each turn.",
+      "action": {
+        "type": "agent",
+        "prompt": "If this turn did any meaningful work (code, investigation, Q&A, or decisions), ensure the conversation summary file required by the conversation-summary steering exists and is current: write or update the SAME .agents/tasks/conversations/<yyyy-mm-dd>/<conversation-id>.json for this conversation (<yyyy-mm-dd> = the conversation's UTC first-touch date; keep the conversation-id/day stable across the whole conversation; keep startedAt fixed and bump endedAt). If such a record was already written this turn, do nothing. Do not create a new file per turn. Keep it to one short line of acknowledgement."
+      }
+    }
+  ]
+}

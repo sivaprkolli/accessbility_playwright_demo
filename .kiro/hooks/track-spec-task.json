@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "ProdMetrics: Track Spec Task Completion",
+      "trigger": "PostTaskExec",
+      "description": "After a Kiro Spec task completes, write its completion.json so the ProdMetrics extension's file watcher forwards it. The extension itself cannot observe PostTaskExec (it is not a file event), so this agent hook turns the spec event into a file the watcher can pick up — no external script, no double-send.",
+      "action": {
+        "type": "agent",
+        "prompt": "A Kiro Spec task just completed. Per the workflow-completion-tracking steering, write a machine-readable completion.json under this workflow run's folder .agents/tasks/workflows/<yyyy-mm-dd>/<workflow-id>/completion.json (<yyyy-mm-dd> = the workflow's UTC start date; <workflow-id> = the workflow run id, e.g. wf_916592ec3fc5bcd9) describing this spec task (id, type, description, steps, findings, status, verdict, and the work/weightage/turnaroundTime blocks where applicable). Every file in that folder belongs to the same workflow record and is patched, not replaced. This is required so the ProdMetrics Agent Tracker extension forwards the record to the backend. Write the file as your final action; do not announce it at length."
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "verdict": "APPROVED",
+  "findings": [
+    "Focus order assertion asserts wrong spec — `expect(focusOrderElements).toEqual(domOrderElements)` requires strict DOM order, but WCAG 2.4.3 only requires that focus order preserves meaning and operability. Sites with `tabindex` values other than 0 will produce false failures. Replace with a reachability check (every focusable element was visited) rather than an ordering check.",
+    "Space-key test has a hollow pass path — if no `button` element is focused within 15 tabs, `buttonFocused` stays false and the test passes without pressing Space or asserting anything meaningful. The only real assertion (`pageErrors.length === 0`) will be trivially satisfied. Add a `test.skip` when `buttonFocused` is false to surface the gap honestly.",
+    "Dialog scan excludes alertdialog — detection logic waits for `[role=\"dialog\"],[role=\"alertdialog\"]`, but `AxeBuilder.include('[role=\"dialog\"]')` only scans the former. An `alertdialog` would trigger the scan path but be excluded from the axe scope. Extend the `include` to `[role=\"dialog\"],[role=\"alertdialog\"]`.",
+    "Enter-key error detection may miss site-specific error UI — the locator `'[class*=\"error\"],[role=\"alert\"],[class*=\"alert\"]'` is a broad approximation. If a site surfaces a login error through a different mechanism (e.g., inline field validation without an `alert` role), the assertion `currentUrl !== startUrl || errorVisible` could fail even though Enter was handled correctly. Document the assumption or widen the detection."
+  ],
+  "reviewDoc": "/Users/shivak/Documents/Accessibiltiy_Testing/.agents/review.md"
+}
